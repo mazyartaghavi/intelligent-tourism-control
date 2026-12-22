@@ -2,6 +2,16 @@
 
 A research-oriented framework for intelligent control in sustainable tourism management using reinforcement learning, mathematical optimization, predictive modeling, recommendation systems, retrieval-augmented generation, generative AI, autonomous sensing, and intelligent robotics.
 
+## Adaptive fairness with reinforcement learning · 22 December 2026
+
+**Should the reservation floor change each quarter?** A fixed 90% floor earned a higher average annual return than the learned controller in **all four capacity settings** across both historical replay windows. In the standard 2022–2025 setting, the two served the same total volume. The learned policy lowered minimum coverage by **1.09 percentage points** and raised weighted surge shortage by **3.80%**.
+
+The controller classified all 16 later quarters as high demand and repeated a seasonal schedule. The study compares four fixed rules, tabular reinforcement learning, an immediate-reward policy and a hindsight ceiling using simulated allocations and recorded park visits.
+
+![Annual returns relative to the fixed rule and the controller's quarterly choices](reports/adaptive-fairness/policy.png)
+
+**[Read the experiment](reports/adaptive-fairness/README.md)** · [Compare results](reports/adaptive-fairness/summary.csv) · [Inspect learned values](reports/adaptive-fairness/q_values.csv) · [Learning code](src/tourism_control/control/fair_q.py) · [Reproduce locally](reports/adaptive-fairness/README.md#reproduce-locally)
+
 ## Fairness in visitor allocation · 22 December 2026
 
 **Does a stricter allocation rule help the least-served park?** Across **36 matched comparisons**, reserving 90% of each park’s proportional share gave higher average minimum coverage than reserving 100%. The advantage ranged from **0.84 to 8.97 percentage points**. The 90% rule also reduced cost and weighted surge shortages in every pair. The 100% rule served more visits overall in every pair.
@@ -516,7 +526,7 @@ The [first allocation milestone](reports/milestone-2026-11-09/README.md) establi
 | Research architecture | Established | Maintaining clear interfaces between sensing, forecasting, optimization, recommendation, and language components |
 | LLM and RAG | Design | Defining grounded interaction, retrieval, and evaluation interfaces |
 | Mathematical optimization | Implemented and tested | Deterministic and robust linear programs, capacity sensitivity and [multi-objective Pareto analysis](reports/pareto-visits/README.md) |
-| Reinforcement learning | Planned | Comparing learned policies with optimization and heuristic baselines |
+| Reinforcement learning | Implemented and evaluated | [Adaptive fairness floors](reports/adaptive-fairness/README.md) with constrained optimization, fixed policies and a hindsight ceiling |
 | Integrated evaluation | Allocation benchmark complete | Paired forecast-error stress tests, sensitivity analysis, and archived outputs; broader system evaluation planned |
 
 Status labels describe repository maturity rather than validated scientific performance. See the [dated achievement report](reports/milestone-2026-11-09/README.md) for evidence and limits and [CHANGELOG.md](CHANGELOG.md) for notable repository updates.
@@ -535,7 +545,7 @@ Status labels describe repository maturity rather than validated scientific perf
 - [x] Connect seasonal point forecasts and uncertainty margins to [quarterly capacity planning](scripts/evaluation/robust_visits.py).
 - [x] Compare [cost, service and worst-case shortage](reports/pareto-visits/README.md) across four capacity settings.
 - [x] Test [monthly park-level allocation floors](reports/fair-visits/README.md) and evaluate their effect on minimum service coverage.
-- [ ] Evaluate adaptive policies against fixed and optimization-based baselines.
+- [x] Evaluate learned reservation floors against fixed rules and a hindsight optimizer.
 
 Roadmap items may be refined as assumptions, data availability, and experimental evidence evolve.
 

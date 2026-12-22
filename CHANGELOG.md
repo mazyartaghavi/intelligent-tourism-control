@@ -11,6 +11,8 @@ Notable repository-level changes are documented in this file. The project follow
 
 ## 2026-12-22
 
+- Added [adaptive fairness control](reports/adaptive-fairness/README.md) with tabular fitted Q iteration, seven years of historical replay, a hindsight benchmark and published policy values and decisions.
+
 - Added [fairness-constrained robust planning](reports/fair-visits/README.md) with six monthly reservation floors, 36 matched comparisons, a four-objective Pareto analysis and 31,104 simulated park-month decisions.
 
 - Published a [multi-objective robust allocation study](reports/pareto-visits/README.md) covering 1,728 quarterly plans, sampled Pareto fronts, park-level outcomes and two retrospective decision rules.
