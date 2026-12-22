@@ -11,6 +11,8 @@ Notable repository-level changes are documented in this file. The project follow
 
 ## 2026-12-22
 
+- Added [fairness-constrained robust planning](reports/fair-visits/README.md) with six monthly reservation floors, 36 matched comparisons, a four-objective Pareto analysis and 31,104 simulated park-month decisions.
+
 - Published a [multi-objective robust allocation study](reports/pareto-visits/README.md) covering 1,728 quarterly plans, sampled Pareto fronts, park-level outcomes and two retrospective decision rules.
 
 - Added a [robust allocation study](reports/robust-visits/README.md) with 448 quarterly plans, six surge tests per plan, a historical replay, capacity sensitivity and reproducible decision records.

@@ -27,10 +27,10 @@ def plan(problem, radius, name, floor, protection):
     return frontier_slice(problem, radius, floor, [protection])[0]
 
 
-def run(panel):
+def run(panel, *, policies=POLICIES, planner=plan):
     quarters, decisions = [], []
     for setting, fraction, multiplier in SETTINGS:
-        for name, floor, protection in POLICIES:
+        for name, floor, protection in policies:
             previous = [0, 0, 0]
             for origin in range(TEST, 192, 3):
                 history = {p: panel[p][:origin - 1] for p in PARKS}
@@ -41,7 +41,7 @@ def run(panel):
                 problem = dict(demand=point, capacity=limits, budget=budget,
                                initial_allocation=previous, unmet_penalty=[WEIGHTS] * 3,
                                operating_cost=[OPERATING] * 3, adjustment_cost=CHANGE)
-                result = plan(problem, radius, name, floor, protection)
+                result = planner(problem, radius, name, floor, protection)
                 x = np.array(result["allocation"])
                 actual = [[panel[p][t] for p in PARKS] for t in range(origin, origin + 3)]
                 scores = evaluate_allocation(dict(problem, demand=limits), x,

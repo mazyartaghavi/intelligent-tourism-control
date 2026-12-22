@@ -11,18 +11,28 @@ def service_maximum(f, capacity, budget):
     return float(np.minimum(np.minimum(f, capacity).sum(axis=1), budget).sum())
 
 
-def frontier_slice(problem, radius, service_fraction, protections):
+def proportional_entitlement(f, capacity, budget):
+    """Share each month's available service in proportion to capped forecasts."""
+    eligible = np.minimum(f, capacity)
+    total = eligible.sum(axis=1)
+    share = np.divide(np.minimum(total, budget), total, out=np.zeros_like(total, dtype=float),
+                      where=total > 0)
+    return eligible * share[:, None]
+
+
+def frontier_slice(problem, radius, service_fraction, protections, *, fairness_fraction=0.0):
     """Return cost-minimizing plans for one service floor and several risk caps.
 
     Protection interpolates from the least-cost plan's weighted surge shortage
-    to the minimum achievable shortage conditional on that service floor.
+    to the minimum achievable shortage conditional on both service floors.
+    Optional park minima reserve a fraction of proportional entitlement.
     """
     p = validate_problem(problem)
     if p["max_change"] is not None:
         raise ValueError("hard change limits invalidate the service bound")
     protections = tuple(protections)
     if not protections or any(type(v) not in (float, int) or not 0 <= v <= 1
-                              for v in (service_fraction, *protections)):
+                              for v in (service_fraction, fairness_fraction, *protections)):
         raise ValueError("provide fractions in [0, 1] and at least one protection level")
     f = p["demand"]
     upper = f + _array(radius, "radius", f.shape)
@@ -31,7 +41,8 @@ def frontier_slice(problem, radius, service_fraction, protections):
     n = f.size
     threshold = service_fraction * service_maximum(f, p["capacity"], p["budget"])
     # Variables in contiguous blocks: x (reserved), y (forecast served), a (change).
-    bounds = ([(0, v) for v in np.minimum(upper, p["capacity"]).ravel()]
+    lower = fairness_fraction * proportional_entitlement(f, p["capacity"], p["budget"])
+    bounds = (list(zip(lower.ravel(), np.minimum(upper, p["capacity"]).ravel()))
               + [(0, v) for v in f.ravel()] + [(0, None)] * n)
     cost = np.r_[p["operating_cost"].ravel(), np.zeros(n), np.tile(p["adjustment_cost"], periods)]
     # With x <= upper, worst shortage is w @ upper + risk @ [x,y,a].
@@ -86,7 +97,7 @@ def frontier_slice(problem, radius, service_fraction, protections):
         risk_limit = float(w @ upper.ravel() + cap)
         loss = float(w @ np.maximum(upper - x, 0).ravel())
         served = float(np.minimum(f, x).sum())
-        error = max(0., -x.min(), (x - np.minimum(p["capacity"], upper)).max(),
+        error = max(0., (lower - x).max(), (x - np.minimum(p["capacity"], upper)).max(),
                     (x.sum(axis=1) - p["budget"]).max(), threshold - served,
                     loss - risk_limit, abs(result.fun - actual_cost))
         if error > TOLERANCE:
