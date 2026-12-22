@@ -10,6 +10,10 @@ Notable repository-level changes are documented in this file. The project follow
 - Extend the baseline with empirical service requirements and robust or stochastic decisions.
 - Integrate forecasting, sensing, pricing, recommendation, and grounded explanations through separately tested interfaces.
 
+## 2026-12-22
+
+- Compared fixed and rolling seasonal prediction intervals using 252 observed park-months. Published [coverage, widths, scores and reproduction instructions](reports/visit-intervals/README.md) with the input panel, code, tests and chart.
+
 ## 2026-11-27
 
 ### Added

@@ -2,6 +2,14 @@
 
 A research-oriented framework for intelligent control in sustainable tourism management using reinforcement learning, mathematical optimization, predictive modeling, recommendation systems, retrieval-augmented generation, generative AI, autonomous sensing, and intelligent robotics.
 
+## Forecast uncertainty across three national parks · 22 December 2026
+
+**How much uncertainty does a seasonal forecast hide?** In 2022–2025, fixed 90% prediction intervals covered 88.2% of monthly observations overall but only 68.8% at Great Smoky Mountains. Quarterly updates cut total misses from **17 to 5** across 144 park-months. The intervals became **2.58 times as wide** on average, and the interval score worsened at all three parks.
+
+![Coverage and width of fixed and rolling prediction intervals](reports/visit-intervals/coverage.svg)
+
+[Read the study](reports/visit-intervals/README.md) · [Inspect each prediction](reports/visit-intervals/predictions.csv) · [Run the Python experiment](scripts/evaluation/visit_intervals.py) · [Review the tests](tests/unit/test_visit_intervals.py)
+
 ## Milestone 01 — 9 November 2026
 
 **A working constrained allocator and a reproducible decision-evaluation package are now available.**
@@ -73,7 +81,7 @@ The scientific documentation defines the equations, assumptions, and evaluation 
 - [Optimization milestone](docs/research/optimization-milestone.md#deterministic-allocation-formulation): an explicit linear allocation model and its relationship to the implemented proportional heuristic.
 - [Evaluation protocol](docs/experiments/evaluation-protocol.md): reference methods, metric definitions, temporal validation, ablations, and reproducibility requirements.
 
-The proportional heuristic and constrained linear allocator are implemented and evaluated on synthetic scenarios. Forecasting, pricing, recommendation, and language interfaces remain specifications.
+The proportional heuristic and constrained linear allocator have been evaluated on synthetic scenarios. Seasonal forecasts and prediction intervals have been evaluated on observed monthly visits. Pricing, recommendation, and language interfaces remain specifications.
 
 ## Related Work and Literature Review
 

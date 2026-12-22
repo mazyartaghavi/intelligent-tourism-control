@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 336" role="img">
+<title>Coverage and mean interval width by park, 2022–2025</title>
+<rect width="960" height="336" fill="#f6f8fa"/>
+<g font-family="Arial, sans-serif" fill="#172b40" font-size="16">
+<text x="22" y="33" font-size="22" font-weight="700">Monthly visit predictions  /  2022–2025</text>
+<rect x="700" y="18" width="16" height="16" fill="#34558b"/>
+<text x="723" y="32" font-size="16" font-weight="400">Fixed</text>
+<rect x="810" y="18" width="16" height="16" fill="#007e73"/>
+<text x="833" y="32" font-size="16" font-weight="400">Rolling</text>
+<text x="214" y="73" font-size="17" font-weight="700">Coverage  ·  target 90%</text>
+<text x="595" y="73" font-size="17" font-weight="700">Mean width  ·  visits</text>
+<text x="22" y="115" font-size="16" font-weight="600">All parks</text>
+<rect x="214" y="90" width="229.29" height="15" fill="#34558b"/>
+<text x="450.294" y="103" font-size="15" font-weight="400">88.2%</text>
+<rect x="595" y="90" width="52.33" height="15" fill="#34558b"/>
+<text x="654.32896" y="103" font-size="15" font-weight="400">156,987</text>
+<rect x="214" y="111" width="250.98" height="15" fill="#007e73"/>
+<text x="471.978" y="124" font-size="15" font-weight="400">96.5%</text>
+<rect x="595" y="111" width="135.11" height="15" fill="#007e73"/>
+<text x="737.1132533333333" y="124" font-size="15" font-weight="400">405,340</text>
+<text x="22" y="176" font-size="16" font-weight="600">Acadia</text>
+<rect x="214" y="151" width="260.00" height="15" fill="#34558b"/>
+<text x="481.0" y="164" font-size="15" font-weight="400">100.0%</text>
+<rect x="595" y="151" width="51.79" height="15" fill="#34558b"/>
+<text x="653.7944166666666" y="164" font-size="15" font-weight="400">155,383</text>
+<rect x="214" y="172" width="254.59" height="15" fill="#007e73"/>
+<text x="475.592" y="185" font-size="15" font-weight="400">97.9%</text>
+<rect x="595" y="172" width="101.94" height="15" fill="#007e73"/>
+<text x="703.9428666666666" y="185" font-size="15" font-weight="400">305,829</text>
+<text x="22" y="237" font-size="16" font-weight="600">Shenandoah</text>
+<rect x="214" y="212" width="249.16" height="15" fill="#34558b"/>
+<text x="470.158" y="225" font-size="15" font-weight="400">95.8%</text>
+<rect x="595" y="212" width="27.15" height="15" fill="#34558b"/>
+<text x="629.1457933333334" y="225" font-size="15" font-weight="400">81,437</text>
+<rect x="214" y="233" width="254.59" height="15" fill="#007e73"/>
+<text x="475.592" y="246" font-size="15" font-weight="400">97.9%</text>
+<rect x="595" y="233" width="47.21" height="15" fill="#007e73"/>
+<text x="649.21175" y="246" font-size="15" font-weight="400">141,635</text>
+<text x="22" y="298" font-size="16" font-weight="600">Great Smoky Mtns.</text>
+<rect x="214" y="273" width="178.75" height="15" fill="#34558b"/>
+<text x="399.75" y="286" font-size="15" font-weight="400">68.8%</text>
+<rect x="595" y="273" width="78.05" height="15" fill="#34558b"/>
+<text x="680.0466666666666" y="286" font-size="15" font-weight="400">234,140</text>
+<rect x="214" y="294" width="243.75" height="15" fill="#007e73"/>
+<text x="464.75" y="307" font-size="15" font-weight="400">93.8%</text>
+<rect x="595" y="294" width="256.19" height="15" fill="#007e73"/>
+<text x="858.18514" y="307" font-size="15" font-weight="400">768,555</text>
+<path d="M448 81V317" stroke="#ad5b12" stroke-width="2" stroke-dasharray="4 3"/>
+</g></svg>
