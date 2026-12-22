@@ -2,6 +2,16 @@
 
 A research-oriented framework for intelligent control in sustainable tourism management using reinforcement learning, mathematical optimization, predictive modeling, recommendation systems, retrieval-augmented generation, generative AI, autonomous sensing, and intelligent robotics.
 
+## Robust capacity planning under uncertain demand · 22 December 2026
+
+**Does preparing for a surge improve service?** We compared seven allocation policies across four capacity settings using monthly visits to three national parks from 2022 to 2025. At the original limits, planning for simultaneous surges lowered modeled cost by **0.039%** but served **65,471 fewer visit equivalents** than point forecasting alone.
+
+With higher local ceilings and the same shared budget, full protection using rolling intervals lowered worst-case cost by **2.48%**. When replayed against recorded visits, the same plans cost **2.56% more** and served **4.43% fewer** visit equivalents. These are simulated allocation outcomes.
+
+![Robust planning versus point forecasts across four capacity settings](reports/robust-visits/tradeoffs.png)
+
+**[Read the experiment and mathematical formulation](reports/robust-visits/README.md)** · [Compare all 28 results](reports/robust-visits/summary.csv) · [Inspect 4,032 decisions](reports/robust-visits/decisions.csv) · [Python solver](src/tourism_control/optimization/robust.py) · [Tests](tests/unit/test_robust_visits.py)
+
 ## Forecast uncertainty across three national parks · 22 December 2026
 
 **How much uncertainty does a seasonal forecast hide?** In 2022–2025, fixed 90% prediction intervals covered 88.2% of monthly observations overall but only 68.8% at Great Smoky Mountains. Quarterly updates cut total misses from **17 to 5** across 144 park-months. The intervals became **2.58 times as wide** on average, and the interval score worsened at all three parks.
@@ -81,7 +91,7 @@ The scientific documentation defines the equations, assumptions, and evaluation 
 - [Optimization milestone](docs/research/optimization-milestone.md#deterministic-allocation-formulation): an explicit linear allocation model and its relationship to the implemented proportional heuristic.
 - [Evaluation protocol](docs/experiments/evaluation-protocol.md): reference methods, metric definitions, temporal validation, ablations, and reproducibility requirements.
 
-The proportional heuristic and constrained linear allocator have been evaluated on synthetic scenarios. Seasonal forecasts and prediction intervals have been evaluated on observed monthly visits. Pricing, recommendation, and language interfaces remain specifications.
+The proportional heuristic and constrained linear allocator have been evaluated on synthetic scenarios. Seasonal forecasts and prediction intervals feed a [robust allocation experiment](reports/robust-visits/README.md) using observed monthly visits and simulated capacity. Pricing, recommendation, and language interfaces remain specifications.
 
 ## Related Work and Literature Review
 
@@ -479,13 +489,13 @@ The project aims to investigate how intelligent control methods can support sust
 
 ## Project Status
 
-The project has completed **Milestone 01: validated allocation implementation and synthetic evaluation**, dated 9 November 2026. A proportional heuristic, constrained linear allocator, comparative benchmark, and reproducible results are available. Empirical tourism validation and broader component integration remain future work.
+The [first allocation milestone](reports/milestone-2026-11-09/README.md) established a synthetic benchmark. The [observed-visit study](reports/robust-visits/README.md) connects forecast uncertainty to capacity planning. Field validation requires measured operating costs and service limits.
 
 | Workstream | Status | Current focus |
 |---|---|---|
 | Research architecture | Established | Maintaining clear interfaces between sensing, forecasting, optimization, recommendation, and language components |
 | LLM and RAG | Design | Defining grounded interaction, retrieval, and evaluation interfaces |
-| Mathematical optimization | Implemented and tested | Proportional comparator, multi-period LP, numerical checks, and synthetic comparisons |
+| Mathematical optimization | Implemented and tested | Proportional comparator, deterministic and robust linear programs, numerical checks and capacity sensitivity |
 | Reinforcement learning | Planned | Comparing learned policies with optimization and heuristic baselines |
 | Integrated evaluation | Allocation benchmark complete | Paired forecast-error stress tests, sensitivity analysis, and archived outputs; broader system evaluation planned |
 
@@ -502,7 +512,7 @@ Status labels describe repository maturity rather than validated scientific perf
 - [x] Implement a deterministic optimization baseline for comparison.
 - [x] Add synthetic scenario generation, configuration files, and unit tests.
 - [x] Report feasibility, objective value, runtime, and sensitivity results.
-- [ ] Connect forecasting outputs to optimization inputs through a documented interface.
+- [x] Connect seasonal point forecasts and uncertainty margins to [quarterly capacity planning](scripts/evaluation/robust_visits.py).
 - [ ] Evaluate adaptive policies against fixed and optimization-based baselines.
 
 Roadmap items may be refined as assumptions, data availability, and experimental evidence evolve.
