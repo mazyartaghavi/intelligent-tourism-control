@@ -2,6 +2,16 @@
 
 A research-oriented framework for intelligent control in sustainable tourism management using reinforcement learning, mathematical optimization, predictive modeling, recommendation systems, retrieval-augmented generation, generative AI, autonomous sensing, and intelligent robotics.
 
+## Pareto analysis of cost, visitor service and surge risk · 22 December 2026
+
+**What would it cost to improve service at all three parks?** At the standard capacity budget, the least costly tested Pareto policy that increased service at each park without raising surge risk served **541,088 more visit equivalents (+1.35%)** than point planning. Operating and adjustment cost rose **2.49%**, while worst-case weighted shortage fell **0.77%**.
+
+The study compares **27 policies across four capacity settings** using 2022–2025 recorded visits. Allocations, costs and service outcomes are simulated. Gains are four-year totals and vary by quarter.
+
+![Cost, service and surge risk on the sampled Pareto front with annual service differences](reports/pareto-visits/front.png)
+
+**[Read the Pareto study](reports/pareto-visits/README.md)** · [Compare decision rules](reports/pareto-visits/choices.csv) · [Explore the front](reports/pareto-visits/front.csv) · [Python solver](src/tourism_control/optimization/pareto.py) · [Reproduce the experiment](reports/pareto-visits/README.md#reproduce)
+
 ## Robust capacity planning under uncertain demand · 22 December 2026
 
 **Does preparing for a surge improve service?** We compared seven allocation policies across four capacity settings using monthly visits to three national parks from 2022 to 2025. At the original limits, planning for simultaneous surges lowered modeled cost by **0.039%** but served **65,471 fewer visit equivalents** than point forecasting alone.
@@ -495,7 +505,7 @@ The [first allocation milestone](reports/milestone-2026-11-09/README.md) establi
 |---|---|---|
 | Research architecture | Established | Maintaining clear interfaces between sensing, forecasting, optimization, recommendation, and language components |
 | LLM and RAG | Design | Defining grounded interaction, retrieval, and evaluation interfaces |
-| Mathematical optimization | Implemented and tested | Proportional comparator, deterministic and robust linear programs, numerical checks and capacity sensitivity |
+| Mathematical optimization | Implemented and tested | Deterministic and robust linear programs, capacity sensitivity and [multi-objective Pareto analysis](reports/pareto-visits/README.md) |
 | Reinforcement learning | Planned | Comparing learned policies with optimization and heuristic baselines |
 | Integrated evaluation | Allocation benchmark complete | Paired forecast-error stress tests, sensitivity analysis, and archived outputs; broader system evaluation planned |
 
@@ -513,6 +523,7 @@ Status labels describe repository maturity rather than validated scientific perf
 - [x] Add synthetic scenario generation, configuration files, and unit tests.
 - [x] Report feasibility, objective value, runtime, and sensitivity results.
 - [x] Connect seasonal point forecasts and uncertainty margins to [quarterly capacity planning](scripts/evaluation/robust_visits.py).
+- [x] Compare [cost, service and worst-case shortage](reports/pareto-visits/README.md) across four capacity settings.
 - [ ] Evaluate adaptive policies against fixed and optimization-based baselines.
 
 Roadmap items may be refined as assumptions, data availability, and experimental evidence evolve.

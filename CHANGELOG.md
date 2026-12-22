@@ -11,6 +11,8 @@ Notable repository-level changes are documented in this file. The project follow
 
 ## 2026-12-22
 
+- Published a [multi-objective robust allocation study](reports/pareto-visits/README.md) covering 1,728 quarterly plans, sampled Pareto fronts, park-level outcomes and two retrospective decision rules.
+
 - Added a [robust allocation study](reports/robust-visits/README.md) with 448 quarterly plans, six surge tests per plan, a historical replay, capacity sensitivity and reproducible decision records.
 
 - Compared fixed and rolling seasonal prediction intervals using 252 observed park-months. Published [coverage, widths, scores and reproduction instructions](reports/visit-intervals/README.md) with the input panel, code, tests and chart.
