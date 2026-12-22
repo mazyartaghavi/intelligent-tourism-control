@@ -2,6 +2,16 @@
 
 A research-oriented framework for intelligent control in sustainable tourism management using reinforcement learning, mathematical optimization, predictive modeling, recommendation systems, retrieval-augmented generation, generative AI, autonomous sensing, and intelligent robotics.
 
+## Reinforcement learning under shifting visitor demand · 22 December 2026
+
+**Does a rolling demand signal improve capacity decisions?** The earlier learner classified all 16 quarters of 2022–2025 as high demand. A rolling three-year comparison classified **5 of 16** as high. It improved mean annual return in two capacity settings and tied in two against a learner trained on the same years with a fixed volume threshold.
+
+The rolling policy beat a fixed 90% reservation floor in only one of four settings. A guarded controller matched the fixed rule in three settings but used its fallback in **13 of 16 quarters**. The study compares six policies using recorded visits and simulated demand shifts of ±20%. All allocations and costs are simulated.
+
+![Return differences from the fixed rule across observed and simulated demand scenarios](reports/shift-fairness/returns.png)
+
+**[Read the study](reports/shift-fairness/README.md)** · [Compare results](reports/shift-fairness/summary.csv) · [Inspect decisions and fallbacks](reports/shift-fairness/quarters.csv) · [Policy code](src/tourism_control/control/shift_q.py) · [Reproduce locally](reports/shift-fairness/README.md#reproduce-locally)
+
 ## Adaptive fairness with reinforcement learning · 22 December 2026
 
 **Should the reservation floor change each quarter?** A fixed 90% floor earned a higher average annual return than the learned controller in **all four capacity settings** across both historical replay windows. In the standard 2022–2025 setting, the two served the same total volume. The learned policy lowered minimum coverage by **1.09 percentage points** and raised weighted surge shortage by **3.80%**.
@@ -526,7 +536,7 @@ The [first allocation milestone](reports/milestone-2026-11-09/README.md) establi
 | Research architecture | Established | Maintaining clear interfaces between sensing, forecasting, optimization, recommendation, and language components |
 | LLM and RAG | Design | Defining grounded interaction, retrieval, and evaluation interfaces |
 | Mathematical optimization | Implemented and tested | Deterministic and robust linear programs, capacity sensitivity and [multi-objective Pareto analysis](reports/pareto-visits/README.md) |
-| Reinforcement learning | Implemented and evaluated | [Adaptive fairness floors](reports/adaptive-fairness/README.md) with constrained optimization, fixed policies and a hindsight ceiling |
+| Reinforcement learning | Implemented and evaluated | [Adaptive fairness floors](reports/adaptive-fairness/README.md), [rolling demand signals and fallback policies](reports/shift-fairness/README.md) |
 | Integrated evaluation | Allocation benchmark complete | Paired forecast-error stress tests, sensitivity analysis, and archived outputs; broader system evaluation planned |
 
 Status labels describe repository maturity rather than validated scientific performance. See the [dated achievement report](reports/milestone-2026-11-09/README.md) for evidence and limits and [CHANGELOG.md](CHANGELOG.md) for notable repository updates.
@@ -546,6 +556,7 @@ Status labels describe repository maturity rather than validated scientific perf
 - [x] Compare [cost, service and worst-case shortage](reports/pareto-visits/README.md) across four capacity settings.
 - [x] Test [monthly park-level allocation floors](reports/fair-visits/README.md) and evaluate their effect on minimum service coverage.
 - [x] Evaluate learned reservation floors against fixed rules and a hindsight optimizer.
+- [x] Test rolling normalization, park-level demand shares and a fallback policy under [sustained demand shifts](reports/shift-fairness/README.md).
 
 Roadmap items may be refined as assumptions, data availability, and experimental evidence evolve.
 

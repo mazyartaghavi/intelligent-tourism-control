@@ -11,6 +11,8 @@ Notable repository-level changes are documented in this file. The project follow
 
 ## 2026-12-22
 
+- Published [distribution-shift-aware reinforcement learning](reports/shift-fairness/README.md) with matched training samples, rolling and park-mix signals, fallback diagnostics and sustained demand stress tests.
+
 - Added [adaptive fairness control](reports/adaptive-fairness/README.md) with tabular fitted Q iteration, seven years of historical replay, a hindsight benchmark and published policy values and decisions.
 
 - Added [fairness-constrained robust planning](reports/fair-visits/README.md) with six monthly reservation floors, 36 matched comparisons, a four-objective Pareto analysis and 31,104 simulated park-month decisions.
